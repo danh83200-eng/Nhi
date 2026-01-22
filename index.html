@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Đặc sản Việt Nam - Hương vị quê hương, chất lượng tuyệt hảo">
+    <title>Đặc Sản Việt - Hương Vị Quê Hương</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-placeholder">
+                    <span>LOGO</span>
+                </div>
+            </div>
+
+            <!-- Header Right -->
+            <div class="header-right">
+                <!-- Location Selector -->
+                <div class="location-selector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="location">
+                        <option value="hcm">Hồ Chí Minh</option>
+                        <option value="hn">Hà Nội</option>
+                        <option value="dn">Đà Nẵng</option>
+                    </select>
+                </div>
+
+                <!-- Phone -->
+                <div class="phone">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>088.815.1618</span>
+                </div>
+
+                <!-- Cart -->
+                <div class="cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Giỏ hàng</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                    <span>Danh mục</span>
+                </button>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" class="active">Tết 2026</a></li>
+                    <li><a href="#">Món Việt</a></li>
+                    <li><a href="#">Hoa quả</a></li>
+                    <li><a href="#">Đặc sản miền Bắc</a></li>
+                    <li><a href="#">Đặc sản miền Trung</a></li>
+                    <li><a href="#">Đặc sản miền Nam</a></li>
+                </ul>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm món ăn...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-banner placeholder-image">
+            <div class="placeholder-content">
+                <i class="fas fa-image"></i>
+                <span>BANNER CHÍNH</span>
+                <small>(1920 x 500px)</small>
+            </div>
+        </div>
+        <div class="hero-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="icon"><i class="fas fa-gift"></i></span>
+                <h2>MENU TẾT 2026</h2>
+                <span class="icon"><i class="fas fa-gift"></i></span>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Menu Item 1 -->
+                <div class="menu-card">
+                    <div class="menu-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(400 x 300px)</small>
+                        </div>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Bánh chưng truyền thống</h3>
+                        <p class="price">150.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-card">
+                    <div class="menu-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(400 x 300px)</small>
+                        </div>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Giò lụa cao cấp</h3>
+                        <p class="price">200.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-card">
+                    <div class="menu-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(400 x 300px)</small>
+                        </div>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Nem rán Hà Nội</h3>
+                        <p class="price">180.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="menu-card">
+                    <div class="menu-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(400 x 300px)</small>
+                        </div>
+                    </div>
+                    <div class="menu-info">
+                        <h3>Bánh tét lá chuối</h3>
+                        <p class="price">120.000đ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="icon"><i class="fas fa-star"></i></span>
+                <h2>SẢN PHẨM NỔI BẬT</h2>
+                <span class="icon"><i class="fas fa-star"></i></span>
+            </div>
+
+            <div class="featured-grid">
+                <!-- Featured Item 1 -->
+                <div class="featured-card">
+                    <div class="featured-badge">Hot</div>
+                    <div class="featured-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(350 x 350px)</small>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <h3>Bưởi Diễn</h3>
+                        <p class="description">Đặc sản mang dấu ấn hương vị Hà thành</p>
+                        <p class="price">85.000đ <span class="old-price">100.000đ</span></p>
+                        <button class="add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Item 2 -->
+                <div class="featured-card">
+                    <div class="featured-badge sale">-20%</div>
+                    <div class="featured-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(350 x 350px)</small>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <h3>Cam Cao Phong</h3>
+                        <p class="description">Cam ngọt thanh, thơm mát từ Hòa Bình</p>
+                        <p class="price">65.000đ <span class="old-price">80.000đ</span></p>
+                        <button class="add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Item 3 -->
+                <div class="featured-card">
+                    <div class="featured-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(350 x 350px)</small>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <h3>Xoài cát Hòa Lộc</h3>
+                        <p class="description">Xoài ngọt dịu, thịt mịn từ Tiền Giang</p>
+                        <p class="price">120.000đ</p>
+                        <button class="add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Item 4 -->
+                <div class="featured-card">
+                    <div class="featured-badge new">Mới</div>
+                    <div class="featured-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh sản phẩm</span>
+                            <small>(350 x 350px)</small>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <h3>Vải thiều Bắc Giang</h3>
+                        <p class="description">Vải ngọt thơm, cùi dày, hạt nhỏ</p>
+                        <p class="price">95.000đ</p>
+                        <button class="add-to-cart">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="icon"><i class="fas fa-th-large"></i></span>
+                <h2>DANH MỤC SẢN PHẨM</h2>
+                <span class="icon"><i class="fas fa-th-large"></i></span>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Bánh Kẹo</h3>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Trái Cây</h3>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Đồ Khô</h3>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Gia Vị</h3>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Rượu & Đồ Uống</h3>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image placeholder-image">
+                        <div class="placeholder-content">
+                            <i class="fas fa-image"></i>
+                            <span>Ảnh danh mục</span>
+                        </div>
+                    </div>
+                    <h3>Quà Tặng</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="banner-section">
+        <div class="container">
+            <div class="banner-grid">
+                <div class="banner-item placeholder-image large">
+                    <div class="placeholder-content">
+                        <i class="fas fa-image"></i>
+                        <span>BANNER QUẢNG CÁO 1</span>
+                        <small>(800 x 400px)</small>
+                    </div>
+                </div>
+                <div class="banner-item placeholder-image">
+                    <div class="placeholder-content">
+                        <i class="fas fa-image"></i>
+                        <span>BANNER 2</span>
+                        <small>(400 x 200px)</small>
+                    </div>
+                </div>
+                <div class="banner-item placeholder-image">
+                    <div class="placeholder-content">
+                        <i class="fas fa-image"></i>
+                        <span>BANNER 3</span>
+                        <small>(400 x 200px)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="icon"><i class="fas fa-heart"></i></span>
+                <h2>TẠI SAO CHỌN CHÚNG TÔI</h2>
+                <span class="icon"><i class="fas fa-heart"></i></span>
+            </div>
+
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>100% Tự Nhiên</h3>
+                    <p>Sản phẩm được chọn lọc từ các vùng đặc sản nổi tiếng</p>
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Giao Hàng Nhanh</h3>
+                    <p>Giao hàng trong 2h tại nội thành, 24h toàn quốc</p>
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Đảm Bảo Chất Lượng</h3>
+                    <p>Cam kết đổi trả nếu sản phẩm không đúng chất lượng</p>
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Hỗ Trợ 24/7</h3>
+                    <p>Đội ngũ tư vấn nhiệt tình, sẵn sàng hỗ trợ bạn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo placeholder-image small">
+                            <div class="placeholder-content">
+                                <i class="fas fa-image"></i>
+                                <span>LOGO</span>
+                            </div>
+                        </div>
+                        <p>Đặc sản Việt Nam - Mang hương vị quê hương đến mọi nhà</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Về Chúng Tôi</h4>
+                        <ul>
+                            <li><a href="#">Giới thiệu</a></li>
+                            <li><a href="#">Liên hệ</a></li>
+                            <li><a href="#">Tuyển dụng</a></li>
+                            <li><a href="#">Tin tức</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Chính Sách</h4>
+                        <ul>
+                            <li><a href="#">Chính sách giao hàng</a></li>
+                            <li><a href="#">Chính sách đổi trả</a></li>
+                            <li><a href="#">Chính sách bảo mật</a></li>
+                            <li><a href="#">Điều khoản sử dụng</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Liên Hệ</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                            <li><i class="fas fa-phone"></i> 088.815.1618</li>
+                            <li><i class="fas fa-envelope"></i> info@dacsanviet.vn</li>
+                            <li><i class="fas fa-clock"></i> 8:00 - 22:00, T2 - CN</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Đặc Sản Việt. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
