@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thực đơn đặc sản Việt Nam - Các món ăn truyền thống ngon nhất">
+    <title>Thực Đơn - Đặc Sản Việt</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://image.bephoa.vn/data/web/tet26-web.gif" alt="Bếp Hoà - Đặc Sản Việt">
+                </a>
+            </div>
+
+            <!-- Header Right -->
+            <div class="header-right">
+                <!-- Location Selector -->
+                <div class="location-selector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="location">
+                        <option value="hcm">Hồ Chí Minh</option>
+                        <option value="hn">Hà Nội</option>
+                        <option value="dn">Đà Nẵng</option>
+                    </select>
+                </div>
+
+                <!-- Phone -->
+                <div class="phone">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>088.815.1618</span>
+                </div>
+
+                <!-- Cart -->
+                <div class="cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Giỏ hàng</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                    <span>Danh mục</span>
+                </button>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="menu.html" class="active">Thực đơn</a></li>
+                    <li><a href="products.html">Sản phẩm</a></li>
+                </ul>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm món ăn...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="page-banner-content">
+            <h1>Thực Đơn</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Trang chủ</a>
+                <span>/</span>
+                <span>Thực đơn</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-page-section">
+        <div class="container">
+            <!-- Menu Categories -->
+            <div class="menu-categories">
+                <button class="category-btn active">Tất cả</button>
+                <button class="category-btn">Món Tết</button>
+                <button class="category-btn">Món Bắc</button>
+                <button class="category-btn">Món Trung</button>
+                <button class="category-btn">Món Nam</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-page-grid">
+                <!-- Menu Item 1 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="banh-chung.png" alt="Bánh chưng truyền thống">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Bánh chưng truyền thống</h3>
+                        <p class="menu-desc">Bánh chưng gói lá dong, nếp dẻo, nhân đậu xanh thịt mỡ</p>
+                        <p class="price">150.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="Dolua.png" alt="Giò lụa cao cấp">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Giò lụa cao cấp</h3>
+                        <p class="menu-desc">Giò lụa truyền thống, thịt heo sạch, không chất bảo quản</p>
+                        <p class="price">200.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="NEMRAN.png" alt="Nem rán Hà Nội">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Nem rán Hà Nội</h3>
+                        <p class="menu-desc">Nem rán giòn rụm, nhân thịt nấm mộc nhĩ truyền thống</p>
+                        <p class="price">180.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="BanhTet.png" alt="Bánh tét lá chuối">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Bánh tét lá chuối</h3>
+                        <p class="menu-desc">Bánh tét miền Nam, nhân đậu xanh thịt heo</p>
+                        <p class="price">120.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Menu Item 5 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="thitkhotau.png" alt="Thịt kho tàu">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Thịt kho tàu</h3>
+                        <p class="menu-desc">Thịt kho trứng cút, vị ngọt đậm đà Nam Bộ</p>
+                        <p class="price">250.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Menu Item 6 -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="canhkhoqua.png" alt="Canh khổ qua nhồi thịt">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Canh khổ qua nhồi thịt</h3>
+                        <p class="menu-desc">Món canh thanh mát, tốt cho sức khỏe ngày Tết</p>
+                        <p class="price">85.000đ</p>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <a href="index.html">
+                                <img src="https://image.bephoa.vn/data/web/tet26-web.gif" alt="Bếp Hoà - Đặc Sản Việt">
+                            </a>
+                        </div>
+                        <p>Đặc sản Việt Nam - Mang hương vị quê hương đến mọi nhà</p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Liên Hệ</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                            <li><i class="fas fa-phone"></i> 088.815.1618</li>
+                            <li><i class="fas fa-envelope"></i> info@dacsanviet.vn</li>
+                            <li><i class="fas fa-clock"></i> 8:00 - 22:00, T2 - CN</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Đặc Sản Việt. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

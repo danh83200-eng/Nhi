@@ -15,9 +15,9 @@
         <div class="header-container">
             <!-- Logo -->
             <div class="logo">
-                <div class="logo-placeholder">
-                    <span>LOGO</span>
-                </div>
+                <a href="index.html">
+                    <img src="https://image.bephoa.vn/data/web/tet26-web.gif" alt="Bếp Hoà - Đặc Sản Việt">
+                </a>
             </div>
 
             <!-- Header Right -->
@@ -56,12 +56,9 @@
                 </button>
 
                 <ul class="nav-menu" id="navMenu">
-                    <li><a href="#" class="active">Tết 2026</a></li>
-                    <li><a href="#">Món Việt</a></li>
-                    <li><a href="#">Hoa quả</a></li>
-                    <li><a href="#">Đặc sản miền Bắc</a></li>
-                    <li><a href="#">Đặc sản miền Trung</a></li>
-                    <li><a href="#">Đặc sản miền Nam</a></li>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="menu.html">Thực đơn</a></li>
+                    <li><a href="products.html">Sản phẩm</a></li>
                 </ul>
 
                 <div class="search-box">
@@ -74,17 +71,23 @@
 
     <!-- Hero Banner -->
     <section class="hero">
-        <div class="hero-banner placeholder-image">
-            <div class="placeholder-content">
-                <i class="fas fa-image"></i>
-                <span>BANNER CHÍNH</span>
-                <small>(1920 x 500px)</small>
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="https://image.bephoa.vn/data/thumb_1200/2026/01/202601201535293566.webp" alt="Banner Tết 2026">
+            </div>
+            <div class="hero-slide">
+                <img src="https://image.bephoa.vn/data/thumb_1200/2023/10/20231018170719933.webp" alt="Đặc sản Việt Nam">
+            </div>
+            <div class="hero-slide">
+                <img src="https://image.bephoa.vn/data/thumb_1200/2026/01/202601131131543602.webp" alt="Món ngon Bếp Hoà">
             </div>
         </div>
+        <button class="hero-arrow hero-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-arrow hero-next"><i class="fas fa-chevron-right"></i></button>
         <div class="hero-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
         </div>
     </section>
 
@@ -100,12 +103,8 @@
             <div class="menu-grid">
                 <!-- Menu Item 1 -->
                 <div class="menu-card">
-                    <div class="menu-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(400 x 300px)</small>
-                        </div>
+                    <div class="menu-image">
+                        <img src="banh-chung.png" alt="Bánh chưng truyền thống">
                     </div>
                     <div class="menu-info">
                         <h3>Bánh chưng truyền thống</h3>
@@ -115,12 +114,8 @@
 
                 <!-- Menu Item 2 -->
                 <div class="menu-card">
-                    <div class="menu-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(400 x 300px)</small>
-                        </div>
+                    <div class="menu-image">
+                        <img src="Dolua.png" alt="Giò lụa cao cấp">
                     </div>
                     <div class="menu-info">
                         <h3>Giò lụa cao cấp</h3>
@@ -130,12 +125,8 @@
 
                 <!-- Menu Item 3 -->
                 <div class="menu-card">
-                    <div class="menu-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(400 x 300px)</small>
-                        </div>
+                    <div class="menu-image">
+                        <img src="NEMRAN.png" alt="Nem rán Hà Nội">
                     </div>
                     <div class="menu-info">
                         <h3>Nem rán Hà Nội</h3>
@@ -145,12 +136,8 @@
 
                 <!-- Menu Item 4 -->
                 <div class="menu-card">
-                    <div class="menu-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(400 x 300px)</small>
-                        </div>
+                    <div class="menu-image">
+                        <img src="BanhTet.png" alt="Bánh tét lá chuối">
                     </div>
                     <div class="menu-info">
                         <h3>Bánh tét lá chuối</h3>
@@ -174,17 +161,13 @@
                 <!-- Featured Item 1 -->
                 <div class="featured-card">
                     <div class="featured-badge">Hot</div>
-                    <div class="featured-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(350 x 350px)</small>
-                        </div>
+                    <div class="featured-image">
+                        <img src="BuoiDien.png" alt="Bưởi Diễn">
                     </div>
                     <div class="featured-info">
                         <h3>Bưởi Diễn</h3>
                         <p class="description">Đặc sản mang dấu ấn hương vị Hà thành</p>
-                        <p class="price">85.000đ <span class="old-price">100.000đ</span></p>
+                        <p class="price" data-price="85000"><span class="current-price">85.000đ</span> <span class="old-price">100.000đ</span></p>
                         <button class="add-to-cart">
                             <i class="fas fa-cart-plus"></i> Thêm vào giỏ
                         </button>
@@ -194,17 +177,13 @@
                 <!-- Featured Item 2 -->
                 <div class="featured-card">
                     <div class="featured-badge sale">-20%</div>
-                    <div class="featured-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(350 x 350px)</small>
-                        </div>
+                    <div class="featured-image">
+                        <img src="camcaophong.png" alt="Cam Cao Phong">
                     </div>
                     <div class="featured-info">
                         <h3>Cam Cao Phong</h3>
                         <p class="description">Cam ngọt thanh, thơm mát từ Hòa Bình</p>
-                        <p class="price">65.000đ <span class="old-price">80.000đ</span></p>
+                        <p class="price" data-price="65000"><span class="current-price">65.000đ</span> <span class="old-price">80.000đ</span></p>
                         <button class="add-to-cart">
                             <i class="fas fa-cart-plus"></i> Thêm vào giỏ
                         </button>
@@ -213,17 +192,13 @@
 
                 <!-- Featured Item 3 -->
                 <div class="featured-card">
-                    <div class="featured-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(350 x 350px)</small>
-                        </div>
+                    <div class="featured-image">
+                        <img src="xoaicat.png" alt="Xoài cát Hòa Lộc">
                     </div>
                     <div class="featured-info">
                         <h3>Xoài cát Hòa Lộc</h3>
                         <p class="description">Xoài ngọt dịu, thịt mịn từ Tiền Giang</p>
-                        <p class="price">120.000đ</p>
+                        <p class="price" data-price="120000"><span class="current-price">120.000đ</span></p>
                         <button class="add-to-cart">
                             <i class="fas fa-cart-plus"></i> Thêm vào giỏ
                         </button>
@@ -233,17 +208,13 @@
                 <!-- Featured Item 4 -->
                 <div class="featured-card">
                     <div class="featured-badge new">Mới</div>
-                    <div class="featured-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh sản phẩm</span>
-                            <small>(350 x 350px)</small>
-                        </div>
+                    <div class="featured-image">
+                        <img src="dautay.png" alt="Dâu tây Hàn Quốc">
                     </div>
                     <div class="featured-info">
-                        <h3>Vải thiều Bắc Giang</h3>
-                        <p class="description">Vải ngọt thơm, cùi dày, hạt nhỏ</p>
-                        <p class="price">95.000đ</p>
+                        <h3>Dâu tây Hàn Quốc</h3>
+                        <p class="description">Dâu tươi ngọt, giàu vitamin</p>
+                        <p class="price" data-price="348000"><span class="current-price">348.000đ</span></p>
                         <button class="add-to-cart">
                             <i class="fas fa-cart-plus"></i> Thêm vào giỏ
                         </button>
@@ -253,103 +224,20 @@
         </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="categories-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="icon"><i class="fas fa-th-large"></i></span>
-                <h2>DANH MỤC SẢN PHẨM</h2>
-                <span class="icon"><i class="fas fa-th-large"></i></span>
-            </div>
 
-            <div class="categories-grid">
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Bánh Kẹo</h3>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Trái Cây</h3>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Đồ Khô</h3>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Gia Vị</h3>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Rượu & Đồ Uống</h3>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image placeholder-image">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <span>Ảnh danh mục</span>
-                        </div>
-                    </div>
-                    <h3>Quà Tặng</h3>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Banner Section -->
     <section class="banner-section">
         <div class="container">
             <div class="banner-grid">
-                <div class="banner-item placeholder-image large">
-                    <div class="placeholder-content">
-                        <i class="fas fa-image"></i>
-                        <span>BANNER QUẢNG CÁO 1</span>
-                        <small>(800 x 400px)</small>
-                    </div>
+                <div class="banner-item large">
+                    <img src="https://image.bephoa.vn/data/thumb_1200/2026/01/202601131131543602.webp" alt="Banner Tết 2026">
                 </div>
-                <div class="banner-item placeholder-image">
-                    <div class="placeholder-content">
-                        <i class="fas fa-image"></i>
-                        <span>BANNER 2</span>
-                        <small>(400 x 200px)</small>
-                    </div>
+                <div class="banner-item">
+                    <img src="https://image.bephoa.vn/data/thumb_1200/2024/12/202412241426185024.webp" alt="Ưu đãi hôm nay">
                 </div>
-                <div class="banner-item placeholder-image">
-                    <div class="placeholder-content">
-                        <i class="fas fa-image"></i>
-                        <span>BANNER 3</span>
-                        <small>(400 x 200px)</small>
-                    </div>
+                <div class="banner-item">
+                    <img src="https://image.bephoa.vn/data/thumb_1200/2024/12/202412241426545097.webp" alt="Deal hời giá shock">
                 </div>
             </div>
         </div>
@@ -406,47 +294,26 @@
             <div class="container">
                 <div class="footer-grid">
                     <div class="footer-col">
-                        <div class="footer-logo placeholder-image small">
-                            <div class="placeholder-content">
-                                <i class="fas fa-image"></i>
-                                <span>LOGO</span>
-                            </div>
+                        <div class="footer-logo">
+                            <a href="index.html">
+                                <img src="https://image.bephoa.vn/data/web/tet26-web.gif" alt="Bếp Hoà - Đặc Sản Việt">
+                            </a>
                         </div>
                         <p>Đặc sản Việt Nam - Mang hương vị quê hương đến mọi nhà</p>
                         <div class="social-links">
-                            <a href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-youtube"></i></a>
-                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://www.facebook.com/tvux.nn00" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.tiktok.com/@killux.z" target="_blank"><i class="fab fa-tiktok"></i></a>
                         </div>
-                    </div>
-
-                    <div class="footer-col">
-                        <h4>Về Chúng Tôi</h4>
-                        <ul>
-                            <li><a href="#">Giới thiệu</a></li>
-                            <li><a href="#">Liên hệ</a></li>
-                            <li><a href="#">Tuyển dụng</a></li>
-                            <li><a href="#">Tin tức</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-col">
-                        <h4>Chính Sách</h4>
-                        <ul>
-                            <li><a href="#">Chính sách giao hàng</a></li>
-                            <li><a href="#">Chính sách đổi trả</a></li>
-                            <li><a href="#">Chính sách bảo mật</a></li>
-                            <li><a href="#">Điều khoản sử dụng</a></li>
-                        </ul>
                     </div>
 
                     <div class="footer-col">
                         <h4>Liên Hệ</h4>
                         <ul class="contact-info">
-                            <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
-                            <li><i class="fas fa-phone"></i> 088.815.1618</li>
-                            <li><i class="fas fa-envelope"></i> info@dacsanviet.vn</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Xã Giai Lạc, Nghệ An, Việt Nam</li>
+                            <li><i class="fas fa-phone"></i> 0968832104</li>
+                            <li><i class="fas fa-envelope"></i> abcxyz@gmail.com</li>
                             <li><i class="fas fa-clock"></i> 8:00 - 22:00, T2 - CN</li>
                         </ul>
                     </div>

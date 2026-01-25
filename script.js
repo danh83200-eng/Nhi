@@ -286,11 +286,18 @@ function initProductCards() {
             const card = button.closest('.featured-card') || button.closest('.menu-card');
             const name = card.querySelector('h3').textContent;
             const priceElement = card.querySelector('.price');
-            // Get only the first price (before any old-price span)
-            let priceText = priceElement.childNodes[0].textContent || priceElement.textContent;
-            // Extract only numbers and handle Vietnamese price format
-            const priceMatch = priceText.match(/[\d.]+/);
-            const price = priceMatch ? parseInt(priceMatch[0].replace(/\./g, '')) : 0;
+            
+            // Use data-price attribute if available, otherwise parse from text
+            let price = 0;
+            if (priceElement.dataset.price) {
+                price = parseInt(priceElement.dataset.price);
+            } else {
+                // Fallback: Get only the current price text
+                const currentPriceEl = priceElement.querySelector('.current-price');
+                let priceText = currentPriceEl ? currentPriceEl.textContent : priceElement.textContent;
+                // Remove dots and non-digit characters, keep only numbers
+                price = parseInt(priceText.replace(/\./g, '').replace(/[^\d]/g, '')) || 0;
+            }
             
             cart.addItem({
                 id: `product-${index}-${Date.now()}`,
@@ -318,15 +325,29 @@ function initProductCards() {
             const name = card.querySelector('h3').textContent;
             const priceText = card.querySelector('.price')?.textContent || '';
             const description = card.querySelector('.description')?.textContent || 'Sản phẩm chất lượng cao, được chọn lọc kỹ càng.';
+            const imgSrc = card.querySelector('img')?.src;
             
-            modal.open(`
-                <div class="quick-view">
+            let imageHtml = '';
+            if (imgSrc) {
+                imageHtml = `
+                    <div class="quick-view-image">
+                        <img src="${imgSrc}" alt="${name}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                `;
+            } else {
+                imageHtml = `
                     <div class="quick-view-image placeholder-image">
                         <div class="placeholder-content">
                             <i class="fas fa-image"></i>
                             <span>Ảnh sản phẩm</span>
                         </div>
                     </div>
+                `;
+            }
+
+            modal.open(`
+                <div class="quick-view">
+                    ${imageHtml}
                     <div class="quick-view-info">
                         <h2>${name}</h2>
                         <p class="quick-view-desc">${description}</p>
@@ -624,23 +645,7 @@ function initBanners() {
     });
 }
 
-// ===== Social Links =====
-function initSocialLinks() {
-    document.querySelectorAll('.social-links a').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const icon = link.querySelector('i');
-            let platform = 'mạng xã hội';
-            
-            if (icon.classList.contains('fa-facebook-f')) platform = 'Facebook';
-            else if (icon.classList.contains('fa-instagram')) platform = 'Instagram';
-            else if (icon.classList.contains('fa-youtube')) platform = 'YouTube';
-            else if (icon.classList.contains('fa-tiktok')) platform = 'TikTok';
-            
-            showToast(`Đang mở ${platform}...`, 'info');
-        });
-    });
-}
+
 
 // ===== Back to Top Button =====
 function initBackToTop() {
@@ -663,26 +668,82 @@ function initBackToTop() {
 
 // ===== Hero Banner Slider =====
 function initHeroSlider() {
-    const dots = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dots .dot');
+    const prevBtn = document.querySelector('.hero-prev');
+    const nextBtn = document.querySelector('.hero-next');
     let currentSlide = 0;
-    
+    let autoSlideInterval;
+
+    if (slides.length === 0) return;
+
+    function showSlide(index) {
+        // Handle wrap around
+        if (index >= slides.length) index = 0;
+        if (index < 0) index = slides.length - 1;
+        
+        // Update slides
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        
+        // Update dots
+        dots.forEach(dot => dot.classList.remove('active'));
+        if (dots[index]) dots[index].classList.add('active');
+        
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+    // Arrow buttons
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+    }
+
+    // Dot navigation
     dots.forEach((dot, index) => {
         dot.addEventListener('click', () => {
-            dots[currentSlide].classList.remove('active');
-            currentSlide = index;
-            dots[currentSlide].classList.add('active');
-            showToast(`Slide ${index + 1}`, 'info');
+            showSlide(index);
+            stopAutoSlide();
+            startAutoSlide();
         });
     });
-    
-    // Auto slide
-    setInterval(() => {
-        if (dots.length > 0) {
-            dots[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % dots.length;
-            dots[currentSlide].classList.add('active');
-        }
-    }, 5000);
+
+    // Start auto slide
+    startAutoSlide();
+
+    // Pause on hover
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        heroSection.addEventListener('mouseenter', stopAutoSlide);
+        heroSection.addEventListener('mouseleave', startAutoSlide);
+    }
 }
 
 // ===== Scroll Animations =====
@@ -713,16 +774,7 @@ function initNavigation() {
     });
 }
 
-// ===== Footer Links =====
-function initFooterLinks() {
-    document.querySelectorAll('.footer-col ul li a').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const text = link.textContent;
-            showToast(`Đang mở: ${text}`, 'info');
-        });
-    });
-}
+
 
 // ===== Initialize All =====
 document.addEventListener('DOMContentLoaded', () => {
@@ -733,12 +785,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initPhoneButton();
     initCategoryCards();
     initBanners();
-    initSocialLinks();
+
     initBackToTop();
     initHeroSlider();
     initScrollAnimations();
     initNavigation();
-    initFooterLinks();
+
     
     console.log('%c🍜 Đặc Sản Việt - Hương Vị Quê Hương', 'font-size: 24px; color: #c62828; font-weight: bold;');
     console.log('%cWebsite được tạo với ❤️', 'font-size: 14px; color: #666;');
