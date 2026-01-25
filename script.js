@@ -159,8 +159,8 @@ class CartSystem {
                     <div class="cart-items">
                         ${appState.cart.map(item => `
                             <div class="cart-item">
-                                <div class="cart-item-image placeholder-image">
-                                    <i class="fas fa-image"></i>
+                                <div class="cart-item-image ${!item.image ? 'placeholder-image' : ''}">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}">` : '<i class="fas fa-image"></i>'}
                                 </div>
                                 <div class="cart-item-info">
                                     <h4>${item.name}</h4>
@@ -299,10 +299,13 @@ function initProductCards() {
                 price = parseInt(priceText.replace(/\./g, '').replace(/[^\d]/g, '')) || 0;
             }
             
+            const imgSrc = card.querySelector('img')?.src;
+            
             cart.addItem({
                 id: `product-${index}-${Date.now()}`,
                 name: name,
-                price: price
+                price: price,
+                image: imgSrc
             });
 
             // Button animation
@@ -361,7 +364,7 @@ function initProductCards() {
                             </div>
                         </div>
                         <div class="quick-view-actions">
-                            <button class="btn-add-cart" onclick="addFromQuickView('${name}', '${priceText}')">
+                            <button class="btn-add-cart" onclick="addFromQuickView('${name}', '${priceText}', '${imgSrc || ''}')">
                                 <i class="fas fa-cart-plus"></i> Thêm vào giỏ
                             </button>
                             <button class="btn-wishlist" onclick="toggleWishlist('${name}')">
@@ -375,7 +378,7 @@ function initProductCards() {
     });
 }
 
-function addFromQuickView(name, priceText) {
+function addFromQuickView(name, priceText, imageSrc) {
     const quantity = parseInt(document.getElementById('quickViewQty')?.value || 1);
     const price = parseInt(priceText.replace(/[^\d]/g, ''));
     
@@ -383,7 +386,8 @@ function addFromQuickView(name, priceText) {
         cart.addItem({
             id: `product-${name}-${Date.now()}`,
             name: name,
-            price: price
+            price: price,
+            image: imageSrc
         });
     }
     modal.close();
